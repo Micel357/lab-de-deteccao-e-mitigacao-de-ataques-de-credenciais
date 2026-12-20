@@ -108,3 +108,7 @@ As três iscas respondem com 404 e um corpo inerte. `/status` mostra as observa�
 `ss` confirma o endereço local do listener. Os fixtures e `/status` são fontes para revisar eventos do próprio laboratório sem privilégios administrativos. Nftables ou Fail2ban seriam uma futura extensão para uma VM descartável dedicada, mediante aprovação e com preservação do acesso administrativo, expiração e rollback verificado. A V2 usa somente o executor em memória.
 
 Consulte o [modelo de ameaças](docs/modelo-ameacas.md) e o [relatório da missão V2](docs/relatorio-soc-v2.md).
+
+## Qualidade e aceitação
+
+O [relatório de QA da V2](docs/qa-v2.md) descreve a cobertura, o workflow e os comandos locais. Os [cenários de aceitação](docs/aceitacao-soc.feature) são documentação Gherkin e têm mapeamento para a suíte Go.
