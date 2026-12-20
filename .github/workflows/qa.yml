@@ -1,0 +1,49 @@
+name: Go QA
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5 # v6.2.0
+        with:
+          go-version: '1.26.12'
+          cache: false
+      - name: Formatação
+        shell: bash
+        run: |
+          unformatted=$(gofmt -l cmd src tests)
+          if [[ -n "$unformatted" ]]; then
+            printf '%s\n' "$unformatted"
+            exit 1
+          fi
+      - name: Testes e cobertura
+        run: |
+          go test -count=1 -coverpkg=./... -coverprofile="$RUNNER_TEMP/coverage.out" ./...
+          go tool cover -func="$RUNNER_TEMP/coverage.out" | tail -n 1
+      - name: Detector de corrida
+        run: go test -race -count=1 ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Build e smoke V1/V2
+        run: |
+          go build -buildvcs=false -o "$RUNNER_TEMP/loginguard" ./cmd/loginguard
+          bash tests/smoke.sh "$RUNNER_TEMP/loginguard"
+      - name: Govulncheck
+        env:
+          GOBIN: ${{ runner.temp }}/qa-tools
+          GOPROXY: https://proxy.golang.org
+          GOSUMDB: sum.golang.org
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          "$GOBIN/govulncheck" -db https://vuln.go.dev ./...
