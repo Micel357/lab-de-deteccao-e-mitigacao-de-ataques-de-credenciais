@@ -68,7 +68,7 @@ func TestWindowAndAlertWithoutAction(t *testing.T) {
 
 func TestCLI(t *testing.T) {
 	binary := filepath.Join(t.TempDir(), "loginguard")
-	build := exec.Command("go", "build", "-o", binary, "./cmd/loginguard")
+	build := exec.Command("go", "build", "-buildvcs=false", "-o", binary, "./cmd/loginguard")
 	build.Dir = ".."
 	if b, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("build: %v %s", err, b)

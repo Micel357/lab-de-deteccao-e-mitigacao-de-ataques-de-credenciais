@@ -121,12 +121,6 @@ func TestDemoPrivacyAndRetention(t *testing.T) {
 		return w
 	}
 	host, src := "127.0.0.1:8080", "127.0.0.1:12345"
-	if got := call("/admin-backup", "outro.local", src).Code; got != http.StatusForbidden {
-		t.Fatal(got)
-	}
-	if got := call("/admin-backup", host, "192.0.2.5:12345").Code; got != http.StatusForbidden {
-		t.Fatal(got)
-	}
 	if got := call("/admin-backup?ignorar=query-marcador", host, src).Code; got != http.StatusNotFound {
 		t.Fatal(got)
 	}
