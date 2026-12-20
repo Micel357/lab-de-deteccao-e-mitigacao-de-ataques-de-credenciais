@@ -1,0 +1,33 @@
+[
+  {
+    "inicio_utc": "2025-04-07T10:00:00Z",
+    "origem": "filial",
+    "servico": "portal",
+    "incidente": false,
+    "eventos_legitimos_no_incidente": []
+  },
+  {
+    "inicio_utc": "2025-04-07T10:00:00Z",
+    "origem": "origem-x",
+    "servico": "portal",
+    "incidente": true,
+    "eventos_legitimos_no_incidente": [
+      "i06",
+      "i07"
+    ]
+  },
+  {
+    "inicio_utc": "2025-04-07T10:00:00Z",
+    "origem": "ruido",
+    "servico": "portal",
+    "incidente": false,
+    "eventos_legitimos_no_incidente": []
+  },
+  {
+    "inicio_utc": "2025-04-07T10:05:00Z",
+    "origem": "ruido",
+    "servico": "portal",
+    "incidente": false,
+    "eventos_legitimos_no_incidente": []
+  }
+]

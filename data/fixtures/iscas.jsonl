@@ -1,0 +1,5 @@
+{"id":"w01","timestamp":"2025-04-07T10:00:11Z","origem":"origem-x","tipo":"rota_isca","servico":"web","rota":"/admin-backup","conta":"backup_admin"}
+{"id":"w02","timestamp":"2025-04-07T10:00:22Z","origem":"origem-x","tipo":"rota_isca","servico":"web","rota":"/old-login","conta":"backup_admin"}
+{"id":"s01","timestamp":"2025-04-07T10:00:33Z","origem":"origem-x","tipo":"arquivo_isca","servico":"smb","id_isca":"isca-arquivo-01","conta":"backup_admin"}
+{"id":"s02","timestamp":"2025-04-07T10:00:39Z","origem":"origem-y","tipo":"arquivo_isca","servico":"smb","id_isca":"isca-arquivo-02","conta":"backup_admin"}
+{"id":"s03","timestamp":"2025-04-07T10:00:49Z","origem":"origem-x","tipo":"arquivo_isca","servico":"smb","id_isca":"isca-arquivo-03","conta":"financeiro_old"}
