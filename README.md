@@ -1,4 +1,4 @@
-# LoginGuard Lab
+# Lab de Detecção e Mitigação de Ataques de Credenciais
 
 CLI em Go para comparar duas políticas defensivas sobre registros de autenticação já coletados. A ferramenta lê arquivos locais, processa os eventos em memória e escreve o relatório na saída padrão. O replay é offline e as decisões de mitigação são hipotéticas. O projeto usa somente a biblioteca padrão.
 
